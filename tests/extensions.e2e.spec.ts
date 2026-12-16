@@ -210,7 +210,7 @@ describe('extensions', () => {
   });
 
   it('fails the request when it returns something other than an array', async () => {
-    const app = await createApp('express', moduleWith((() => greeting()) as unknown as McpModuleOptions['extensions']));
+    const app = await createApp('express', moduleWith((() => null) as unknown as McpModuleOptions['extensions']));
     await expect(connect(await urlOf(app), 'legacy')).rejects.toThrow();
     await app.close();
   });
